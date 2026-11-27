@@ -47,6 +47,7 @@ main{max-width:700px;margin:0 auto;padding:12px 12px calc(var(--dock-h) + 22px);
 .chips{display:flex;gap:5px;flex-wrap:wrap}
 .chip{font-size:11px;font-weight:800;padding:5px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:rgba(139,92,246,.08);white-space:nowrap}
 .chip.hot{color:#FFD48A;border-color:rgba(255,178,36,.42);background:rgba(255,178,36,.09)}
+.chip.ok{color:#C9F7B4;border-color:rgba(143,232,107,.4);background:rgba(143,232,107,.08)}
 
 .score-wrap{position:relative;border-radius:13px;background:linear-gradient(180deg,#100E22,#141130);border:1px solid var(--line);overflow-x:auto;overflow-y:hidden}
 .score-wrap svg{display:block}
@@ -83,6 +84,9 @@ main{max-width:700px;margin:0 auto;padding:12px 12px calc(var(--dock-h) + 22px);
 .it.on.sn{border-color:var(--sn)}.it.on.sn b{color:var(--sn)}
 .it.on.kk{border-color:var(--kk)}.it.on.kk b{color:var(--kk)}
 .it:active{transform:scale(.96)}
+.test-row{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:9px}
+.tb{font-size:10.5px;font-weight:800;color:var(--muted);border:1px solid var(--line);border-radius:9px;padding:8px 3px;min-height:36px}
+.tb:active{transform:scale(.96);color:#FFD48A;border-color:rgba(255,178,36,.4)}
 select{width:100%;min-height:46px;background:#0E0C1E;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:0 34px 0 12px;font:inherit;font-size:13px;font-weight:700;-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23C4B5FD' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
 .ctl{margin-top:11px}
 .ctl-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px}
@@ -101,7 +105,6 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .stepper button:active:not(:disabled){transform:scale(.94)}
 .stepper button:disabled{opacity:.35}
 .stepper .num{min-width:36px;text-align:center;font-family:ui-monospace,Menlo,monospace;font-size:17px;font-weight:900;color:#FFD48A}
-.row-between{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .tgl-list{display:flex;flex-direction:column;gap:7px;margin-top:11px}
 .tgl{display:flex;justify-content:space-between;align-items:center;gap:9px;padding:10px 11px;border:1px solid var(--line);border-radius:11px;background:rgba(139,92,246,.05)}
 .tgl span{font-size:11.5px;font-weight:800;color:#D9D3F0}
@@ -117,17 +120,17 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:800;font-size:13px;padding:11px 12px;border-radius:12px;border:1px solid transparent;min-height:48px;user-select:none}
 .btn.primary{background:linear-gradient(135deg,var(--vio),var(--mag));color:#fff;box-shadow:0 8px 22px rgba(168,85,247,.28)}
 .btn.ghost{border-color:var(--line);color:#C4B5FD;background:rgba(139,92,246,.07)}
-.btn.mini{min-height:38px;padding:8px 10px;font-size:11.5px}
+.btn.mini{min-height:38px;padding:8px 5px;font-size:10.5px}
 .btn:active:not(:disabled){transform:scale(.98)}
 .btn:disabled{opacity:.45}
-.btn.on{border-color:var(--amber);color:#FFD48A;background:rgba(255,178,36,.1)}
+.btn.on{border-color:var(--amber);color:#FFD48A;background:rgba(255,178,36,.12)}
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(11,10,20,.98);border-top:1px solid var(--line);padding:9px 12px calc(9px + env(safe-area-inset-bottom));box-shadow:0 -14px 36px rgba(0,0,0,.5)}
 .dock-in{max-width:700px;margin:0 auto;display:flex;flex-direction:column;gap:8px}
 .ds{font-size:12px;font-weight:800;color:#D9D3F0;text-align:center;min-height:17px;line-height:1.35}
 .ds .hot{color:#FFD48A}.ds .good{color:var(--green)}
-.dutils{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.dutils{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .dmain{display:grid;grid-template-columns:1fr 1.3fr;gap:8px}
-@media(max-width:400px){.bs{display:none}.seg-row{grid-template-columns:1fr}.note-grid{grid-template-columns:repeat(auto-fit,minmax(84px,1fr))}}
+@media(max-width:400px){.bs{display:none}.seg-row{grid-template-columns:1fr}.note-grid{grid-template-columns:repeat(auto-fit,minmax(84px,1fr))}.btn.mini{font-size:9.5px;padding:8px 2px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -144,7 +147,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
  <section class="card">
   <div class="head">
    <div><h1 class="title" id="ttl">Задание</h1><div class="sub" id="sub">…</div></div>
-   <div class="chips"><span class="chip hot" id="cMeter"></span><span class="chip" id="cBpm"></span><span class="chip" id="cBars"></span></div>
+   <div class="chips"><span class="chip hot" id="cMeter"></span><span class="chip" id="cBpm"></span><span class="chip" id="cBars"></span><span class="chip ok" id="cFirst"></span></div>
   </div>
   <div class="score-wrap" id="scoreWrap"></div>
   <div class="legend" id="legend"></div>
@@ -178,6 +181,11 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
    <button data-o="groove">Грув</button>
   </div>
   <div class="inst-grid" id="instGrid"></div>
+  <div class="test-row" id="testRow">
+   <button class="tb" data-test="kk">♪ Бочка</button>
+   <button class="tb" data-test="sn">♪ Малый</button>
+   <button class="tb" data-test="hh">♪ Хет</button>
+  </div>
   <div id="grooveBox" style="display:none">
    <div class="ctl"><span class="lbl">Грув из стандартной практики</span><select id="selGroove"></select></div>
    <div class="hint" id="grooveDesc" style="margin-top:8px"></div>
@@ -192,6 +200,9 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
    <div><span class="lbl">Тактов в задании</span>
     <div class="stepper"><button id="barMinus" aria-label="Меньше тактов">−</button><span class="num" id="barNum">1</span><button id="barPlus" aria-label="Больше тактов">+</button></div>
    </div>
+  </div>
+  <div class="tgl-list">
+   <div class="tgl"><span>Нота на первой доле<small>первый удар такта всегда звучит — ритм не начинается с тишины</small></span><button class="sw" id="swFirst" role="switch" aria-label="Нота на первой доле"></button></div>
   </div>
   <div class="ctl">
    <div class="ctl-top"><label for="bpm">Темп</label><span class="val" id="vBpm">76 BPM</span></div>
@@ -209,7 +220,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
    <button data-s="manual">Только кнопкой</button>
   </div>
   <div class="tgl-list">
-   <div class="tgl"><span>Счёт перед началом<small>четыре клика: раз-два-три-четыре</small></span><button class="sw" id="swCount" role="switch" aria-label="Счёт перед началом"></button></div>
+   <div class="tgl"><span>Счёт перед началом<small>клики по числу долей в такте</small></span><button class="sw" id="swCount" role="switch" aria-label="Счёт перед началом"></button></div>
    <div class="tgl"><span>Метроном во время ритма<small>клик на каждую четверть</small></span><button class="sw" id="swMetro" role="switch" aria-label="Метроном"></button></div>
    <div class="tgl"><span>Петля<small>ритм повторяется, пока не нажмёшь стоп</small></span><button class="sw" id="swLoop" role="switch" aria-label="Петля"></button></div>
   </div>
@@ -218,9 +229,10 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
  <section class="card hint">
   <b>Как вести занятие.</b> Уровень 1 — чистый ритмический диктант: ученица слушает такт и повторяет хлопками или по малому. Начни с четвертей и восьмых без пауз, потом добавляй паузы, шестнадцатые и триоли. Уровень 2 — то же самое, но разложенное по установке: закрытый хет, бочка, малый.
   <ul>
-   <li><b>По одному удару</b> — в каждый момент звучит только один инструмент. Хорошо сразу после первого уровня.</li>
+   <li><b>Нота на первой доле</b> — включено по умолчанию. Такт всегда начинается с удара, ученице легче поймать вход. Выключи, когда захочешь тренировать вход после паузы.</li>
+   <li><b>По одному удару</b> — в каждый момент звучит только один инструмент. Хороший мостик от первого уровня.</li>
    <li><b>Грув</b> — полноценный бит: хет держит сетку, бочка и малый рисуют рисунок. Есть оркестровки Single Stroke, Double Stroke и Paradiddle из Stick Control.</li>
-   <li>Ноты можно скрыть полностью — тогда это чистый слуховой диктант, а запись открывается для проверки.</li>
+   <li>Кнопки «♪ Бочка / Малый / Хет» дают послушать тембры по отдельности — удобно настроить слух перед началом.</li>
   </ul>
   Сайт не слушает микрофон: правильность проверяешь ты на слух.
  </section>
@@ -229,9 +241,10 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 <div class="dock" id="dock"><div class="dock-in">
  <div class="ds" id="ds">Нажми «Играть»</div>
  <div class="dutils">
-  <button class="btn ghost mini" id="btnReplay">↻ Повторить</button>
+  <button class="btn ghost mini" id="btnReplay">↻ Повтор</button>
   <button class="btn ghost mini" id="btnReveal">👁 Ноты</button>
   <button class="btn ghost mini" id="btnLoop">🔁 Петля</button>
+  <button class="btn ghost mini" id="btnFirst" aria-label="Нота на первой доле">1-я доля</button>
  </div>
  <div class="dmain">
   <button class="btn ghost" id="btnNew">🎲 Новый ритм</button>
@@ -243,11 +256,8 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 (()=>{'use strict';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
-const rand=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const pick=a=>a[Math.floor(Math.random()*a.length)];
-const shuffle=a=>{const r=a.slice();for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]];}return r;};
 
-/* 1 четверть = 12 тиков. Триоль восьмой = 4, шестнадцатая = 3. */
 const TPQ=12;
 const TYPES=[
  {id:'whole',ticks:48,name:'Целая',need:48},
@@ -269,7 +279,6 @@ const INSTS=[
 ];
 const I=id=>INSTS.find(x=>x.id===id);
 
-/* Грувы: steps — сетка на такт 4/4. Оркестровки Stick Control и стандартные биты. */
 const GROOVES=[
  {id:'rock1',name:'Базовый рок',steps:16,hh:[0,2,4,6,8,10,12,14],kk:[0,8],sn:[4,12],
   desc:'Хет закрытый восьмыми, бочка на 1 и 3, малый на 2 и 4. Первый бит, который ставят всем.'},
@@ -293,8 +302,8 @@ const GROOVES=[
   desc:'Ни одного одновременного удара: хет, малый и бочка чередуются.'}
 ];
 
-const STORE='puls.v1';
-const DEF={level:1,types:['quarter','eighth'],rests:true,restD:25,meter:48,bars:1,bpm:76,
+const STORE='puls.v2';
+const DEF={level:1,types:['quarter','eighth'],rests:true,restD:25,firstNote:true,meter:48,bars:1,bpm:76,
  orch:'single',insts:['hh','sn','kk'],groove:'rock1',show:'after',count:true,metro:false,loop:false,muted:false};
 let S={...DEF};
 try{Object.assign(S,JSON.parse(localStorage.getItem(STORE)||'{}'));}catch(e){}
@@ -303,6 +312,7 @@ S.restD=clamp(Math.round(S.restD??25),0,60);
 S.bars=clamp(Math.round(S.bars||1),1,4);
 if(![48,36,24].includes(+S.meter))S.meter=48;S.meter=+S.meter;
 if(S.level!==1&&S.level!==2)S.level=1;
+if(typeof S.firstNote!=='boolean')S.firstNote=true;
 if(!Array.isArray(S.types))S.types=['quarter','eighth'];
 S.types=[...new Set(S.types.filter(id=>T(id)))];
 if(!S.types.length)S.types=['quarter'];
@@ -325,7 +335,7 @@ function build(){
  const comp=AC.createDynamicsCompressor();
  comp.threshold.value=-12;comp.knee.value=14;comp.ratio.value=4;comp.attack.value=.003;comp.release.value=.16;
  master.connect(comp);comp.connect(AC.destination);
- const len=Math.floor(AC.sampleRate*.6);
+ const len=Math.floor(AC.sampleRate*.85);
  nbuf=AC.createBuffer(1,len,AC.sampleRate);
  const d=nbuf.getChannelData(0);
  for(let i=0;i<len;i++)d[i]=Math.random()*2-1;
@@ -359,33 +369,49 @@ async function unlock(){
  if(!was)await new Promise(r=>setTimeout(r,60));
  return AC.state==='running'?AC:null;
 }
-function noise(t,dur,type,freq,q,vol){
+function noise(t,dur,type,freq,q,vol,rate){
  const s=AC.createBufferSource();s.buffer=nbuf;
- s.playbackRate.value=1;
+ s.playbackRate.value=rate||1;
  const f=AC.createBiquadFilter();f.type=type;f.frequency.value=freq;f.Q.value=q;
  const g=AC.createGain();
  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.002);
  g.gain.exponentialRampToValueAtTime(.0008,t+dur);
  s.connect(f);f.connect(g);g.connect(master);
- const off=Math.random()*.4;
- s.start(t,off,dur+.02);track(s);
+ s.start(t,Math.random()*.5,dur+.03);track(s);
 }
 function tone(t,dur,type,f0,f1,vol){
  const o=AC.createOscillator(),g=AC.createGain();
  o.type=type;o.frequency.setValueAtTime(f0,t);
- if(f1&&f1!==f0)o.frequency.exponentialRampToValueAtTime(f1,t+dur*.6);
+ if(f1&&f1!==f0)o.frequency.exponentialRampToValueAtTime(f1,t+dur*.55);
  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.004);
  g.gain.exponentialRampToValueAtTime(.0008,t+dur);
  o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+.03);track(o);
 }
+/* ключи совпадают с id инструментов: kk / sn / hh */
 const SND={
- kick(t,v){tone(t,.3,'sine',150,46,.95*v);noise(t,.035,'lowpass',2400,.7,.3*v);},
- snare(t,v){noise(t,.17,'bandpass',1900,.8,.5*v);tone(t,.09,'triangle',190,150,.3*v);noise(t,.05,'highpass',4200,.7,.16*v);},
- hh(t,v){noise(t,.045,'highpass',8200,.9,.3*v);noise(t,.02,'bandpass',11000,1.4,.14*v);},
+ kk(t,v){
+  tone(t,.4,'sine',112,42,.95*v);
+  tone(t,.13,'sine',210,70,.28*v);
+  noise(t,.028,'lowpass',1500,.7,.34*v);
+ },
+ sn(t,v){
+  noise(t,.2,'bandpass',2150,.55,.6*v);
+  noise(t,.1,'highpass',5200,.7,.24*v);
+  tone(t,.075,'triangle',212,168,.26*v);
+  tone(t,.05,'triangle',332,290,.13*v);
+ },
+ hh(t,v){
+  noise(t,.038,'highpass',9200,.9,.3*v);
+  noise(t,.022,'bandpass',12400,2.2,.17*v);
+ },
  click(t,v){tone(t,.05,'triangle',1150,900,.3*v);tone(t,.035,'sine',1750,1500,.14*v);},
  count(t,v,acc){tone(t,.06,'triangle',acc?1650:1050,acc?1400:900,.34*v);tone(t,.04,'sine',acc?2400:1600,1500,.14*v);}
 };
-function hit(inst,t,v){if(!AC||S.muted)return;(SND[inst]||SND.click)(t,v);}
+function hit(inst,t,v){
+ if(!AC||S.muted)return;
+ const f=SND[inst];
+ if(f)f(t,v);else SND.click(t,v);
+}
 document.addEventListener('pointerdown',()=>{if(!S.muted&&(!AC||AC.state!=='running'))unlock();},{capture:true});
 
 /* ================= ГЕНЕРАЦИЯ ================= */
@@ -404,8 +430,7 @@ function tiling(total,types){
    if(need(t)>=rem)x*=1.25;
    return x;
   });
-  const order=[];
-  const pool=fits.slice(),ww=w.slice();
+  const order=[],pool=fits.slice(),ww=w.slice();
   while(pool.length){
    let sum=ww.reduce((a,b)=>a+b,0),r=Math.random()*sum,k=pool.length-1;
    for(let i=0;i<pool.length;i++){r-=ww[i];if(r<=0){k=i;break;}}
@@ -421,46 +446,41 @@ function tiling(total,types){
 }
 function genRhythm(){
  const total=S.meter;
- let types=S.types.map(T).filter(Boolean);
+ const types=S.types.map(T).filter(Boolean);
  let plan=tiling(total,types),added=false;
  if(!plan){
   const withQ=[...types];
   if(!withQ.some(t=>t.id==='quarter'))withQ.push(T('quarter'));
   plan=tiling(total,withQ);added=true;
  }
- if(!plan)plan=[T('quarter')].concat(Array(Math.max(0,total/TPQ-1)).fill(T('quarter')));
+ if(!plan)plan=Array(Math.max(1,total/TPQ)).fill(T('quarter'));
  const ev=[];let tick=0,gid=0;
  plan.forEach(t=>{
   if(t.group){
    const g='g'+(gid++);
-   for(let i=0;i<t.group;i++){
-    ev.push({tick,ticks:t.ticks,type:t.id,trip:g,rest:false});tick+=t.ticks;
-   }
-  }else{
-   ev.push({tick,ticks:t.ticks,type:t.id,trip:null,rest:false});tick+=t.ticks;
-  }
+   for(let i=0;i<t.group;i++){ev.push({tick,ticks:t.ticks,type:t.id,trip:g,rest:false});tick+=t.ticks;}
+  }else{ev.push({tick,ticks:t.ticks,type:t.id,trip:null,rest:false});tick+=t.ticks;}
  });
  if(S.rests&&S.restD>0){
   ev.forEach((e,i)=>{
-   if(i===0&&Math.random()<.55)return;
+   if(i===0)return;
    if(Math.random()<S.restD/100)e.rest=true;
   });
-  let voiced=ev.filter(e=>!e.rest).length;
-  let guard=0;
+  let voiced=ev.filter(e=>!e.rest).length,guard=0;
   while(voiced<Math.min(2,ev.length)&&guard++<40){
    const r=pick(ev.filter(e=>e.rest));
    if(!r)break;r.rest=false;voiced++;
   }
  }
+ if(S.firstNote&&ev.length)ev[0].rest=false;
  return {events:ev,added};
 }
 function orchestrateSingle(ev){
  const on=S.insts;
  ev.forEach(e=>{
   if(e.rest){e.inst=null;return;}
-  const beat=Math.floor(e.tick/TPQ);
-  const strong=e.tick%TPQ===0;
-  let w=on.map(id=>{
+  const beat=Math.floor(e.tick/TPQ),strong=e.tick%TPQ===0;
+  const w=on.map(id=>{
    if(id==='kk')return strong&&(beat===0||beat===2)?4:1.1;
    if(id==='sn')return strong&&(beat===1||beat===3)?4:1.1;
    return strong?1:2.2;
@@ -472,10 +492,10 @@ function orchestrateSingle(ev){
 }
 function grooveEvents(g){
  const step=S.meter/g.steps;
- const ev=[];
+ const ticks=Math.round(step);
+ const type=ticks===3?'sixteenth':ticks===4?'trip8':ticks===6?'eighth':'quarter';
  const trip=g.steps===12;
- let gid=0;
- const groups={};
+ const ev=[],groups={};let gid=0;
  ['hh','sn','kk'].forEach(inst=>{
   if(!S.insts.includes(inst))return;
   (g[inst]||[]).forEach(s=>{
@@ -486,17 +506,20 @@ function grooveEvents(g){
     if(groups[beat]===undefined)groups[beat]='g'+(gid++);
     grp=groups[beat];
    }
-   ev.push({tick,ticks:Math.round(step),type:step===3?'sixteenth':step===4?'trip8':step===6?'eighth':'quarter',trip:grp,rest:false,inst});
+   ev.push({tick,ticks,type,trip:grp,rest:false,inst});
   });
  });
+ if(S.firstNote&&ev.length&&!ev.some(e=>e.tick===0)){
+  const inst=S.insts.includes('kk')?'kk':S.insts.includes('sn')?'sn':S.insts[0];
+  ev.push({tick:0,ticks,type,trip:trip?(groups[0]||'g0'):null,rest:false,inst});
+ }
  ev.sort((a,b)=>a.tick-b.tick||a.inst.localeCompare(b.inst));
  return ev;
 }
 function newTask(){
  stop();
  G.revealed=S.show==='always';
- G.bars=[];
- let added=false;
+ G.bars=[];G.added=false;
  if(S.level===2&&S.orch==='groove'){
   const g=GROOVES.find(x=>x.id===S.groove)||GROOVES[0];
   for(let b=0;b<S.bars;b++)G.bars.push({events:grooveEvents(g)});
@@ -505,21 +528,20 @@ function newTask(){
   G.groove=null;
   for(let b=0;b<S.bars;b++){
    const r=genRhythm();
-   if(r.added)added=true;
+   if(r.added)G.added=true;
    if(S.level===2)orchestrateSingle(r.events);
    else r.events.forEach(e=>{e.inst=e.rest?null:'click';});
    G.bars.push({events:r.events});
   }
  }
- G.added=added;
  G.phase='idle';
  renderAll();
 }
 
 /* ================= НОТНАЯ ЗАПИСЬ ================= */
 const SY=[40,50,60,70,80],MID=60,STEM=28;
-function headKind(ticks){return ticks>=48?'whole':ticks>=24?'half':'fill';}
-function isDot(ticks){return ticks===36||ticks===18||ticks===9;}
+const headKind=t=>t>=48?'whole':t>=24?'half':'fill';
+const isDot=t=>t===36||t===18||t===9;
 function noteHead(x,y,kind,color,forceFill){
  const k=forceFill?'fill':kind;
  if(k==='x')return `<g stroke="${color}" stroke-width="2.3" stroke-linecap="round"><line x1="${x-4.7}" y1="${y-4.3}" x2="${x+4.7}" y2="${y+4.3}"/><line x1="${x-4.7}" y1="${y+4.3}" x2="${x+4.7}" y2="${y-4.3}"/></g>`;
@@ -528,8 +550,7 @@ function noteHead(x,y,kind,color,forceFill){
  return `<ellipse cx="${x}" cy="${y}" rx="5.5" ry="3.9" fill="${color}" transform="rotate(-18 ${x} ${y})"/>`;
 }
 function restSvg(x,ticks){
- const c='#B9B1D8';
- const dot=isDot(ticks);
+ const c='#B9B1D8',dot=isDot(ticks);
  const base=ticks===36?24:ticks===18?12:ticks===9?6:ticks;
  let s='';
  if(base>=48)s=`<rect x="${x-6.5}" y="50" width="13" height="5" fill="${c}"/>`;
@@ -551,44 +572,38 @@ function flags(sx,sy,dir,n,color){
  }
  return s;
 }
-function flagCount(ticks){return ticks===3?2:(ticks===6||ticks===4||ticks===9)?1:0;}
+const flagCount=t=>t===3?2:(t===6||t===4||t===9)?1:0;
 
 function renderScore(){
  const wrap=$('#scoreWrap');
- const show=G.revealed;
- if(!show){
+ if(!G.revealed){
   wrap.innerHTML='<div class="locked"><div class="ic">🎧</div><div class="t">Ноты скрыты</div><div class="d">Слушай такт и повторяй. Запись откроется после проигрывания — или нажми «👁 Ноты» внизу.</div></div>';
   $('#legend').innerHTML='';G.marks=[];return;
  }
- const L2=S.level===2;
- const H=L2?168:142;
+ const L2=S.level===2,H=L2?168:142;
  let x=66,parts=[],marks=[];
  const barTicks=S.meter;
  parts.push(`<rect id="ph" x="0" y="22" width="0" height="${H-46}" fill="rgba(255,178,36,.16)" opacity="0" rx="4"/>`);
- for(let i=0;i<5;i++)parts.push(`<line class="sl" x1="14" y1="${SY[i]}" x2="WIDTH" y2="${SY[i]}" stroke="#4A4272" stroke-width="1.1"/>`);
+ for(let i=0;i<5;i++)parts.push(`<line x1="14" y1="${SY[i]}" x2="WIDTH" y2="${SY[i]}" stroke="#4A4272" stroke-width="1.1"/>`);
  parts.push(`<rect x="16" y="50" width="3.4" height="20" fill="#C4B5FD"/><rect x="22.4" y="50" width="3.4" height="20" fill="#C4B5FD"/>`);
- const mn=S.meter/TPQ;
- parts.push(`<text x="42" y="56" text-anchor="middle" font-family="Georgia,serif" font-size="21" font-weight="700" fill="#EDE7FA">${mn}</text>`);
+ parts.push(`<text x="42" y="56" text-anchor="middle" font-family="Georgia,serif" font-size="21" font-weight="700" fill="#EDE7FA">${S.meter/TPQ}</text>`);
  parts.push(`<text x="42" y="76" text-anchor="middle" font-family="Georgia,serif" font-size="21" font-weight="700" fill="#EDE7FA">4</text>`);
 
  G.bars.forEach((bar,bi)=>{
-  const base=bi*barTicks;
-  const ev=bar.events;
+  const base=bi*barTicks,ev=bar.events;
   let slots=[];
   if(L2&&S.orch==='groove'){
    const map=new Map();
    ev.forEach(e=>{if(!map.has(e.tick))map.set(e.tick,[]);map.get(e.tick).push(e);});
-   const ticks=[...map.keys()].sort((a,b)=>a-b);
-   ticks.forEach((tk,i)=>{
-    const next=i+1<ticks.length?ticks[i+1]:barTicks;
+   const ts=[...map.keys()].sort((a,b)=>a-b);
+   ts.forEach((tk,i)=>{
+    const next=i+1<ts.length?ts[i+1]:barTicks;
     slots.push({tick:tk,w:Math.max(30,(next-tk)*3),hits:map.get(tk),rest:false});
    });
   }else{
-   ev.forEach(e=>{
-    slots.push({tick:e.tick,w:Math.max(34,e.ticks*3),hits:e.rest?[]:[e],rest:e.rest,ticks:e.ticks,type:e.type,trip:e.trip});
-   });
+   ev.forEach(e=>slots.push({tick:e.tick,w:Math.max(34,e.ticks*3),hits:e.rest?[]:[e],rest:e.rest,ticks:e.ticks,type:e.type,trip:e.trip}));
   }
-  slots.forEach(s=>{s.x=x+Math.min(s.w*.42,16);marks.push({tick:base+s.tick,x:x,w:s.w});x+=s.w;});
+  slots.forEach(s=>{s.x=x+Math.min(s.w*.42,16);marks.push({tick:base+s.tick,x,w:s.w});x+=s.w;});
 
   const notes=[];
   slots.forEach(s=>{
@@ -607,9 +622,8 @@ function renderScore(){
    });
   });
 
-  const up=notes.filter(n=>n.dir==='up'),down=notes.filter(n=>n.dir==='down');
   const beamed=new Set();
-  [up,down].forEach(list=>{
+  [notes.filter(n=>n.dir==='up'),notes.filter(n=>n.dir==='down')].forEach(list=>{
    const groups=[];let cur=[];
    for(let i=0;i<list.length;i++){
     const n=list[i];
@@ -655,13 +669,12 @@ function renderScore(){
   });
 
   const trips={};
-  slots.forEach(s=>{if(s.trip){(trips[s.trip]=trips[s.trip]||[]).push(s);}});
+  slots.forEach(s=>{if(s.trip)(trips[s.trip]=trips[s.trip]||[]).push(s);});
   Object.values(trips).forEach(gr=>{
    if(gr.length<2)return;
    const x1=gr[0].x-5,x2=gr[gr.length-1].x+5;
-   const hasUp=gr.some(s=>s.hits.some(e=>!L2||I(e.inst)?.dir==='up'));
-   const ty=hasUp?12:104;
-   const mid=(x1+x2)/2;
+   const hasUp=gr.some(s=>s.hits.some(e=>!L2||(I(e.inst)&&I(e.inst).dir==='up')));
+   const ty=hasUp?12:104,mid=(x1+x2)/2;
    parts.push(`<path d="M${x1} ${ty+4} L${x1} ${ty} L${mid-7} ${ty} M${mid+7} ${ty} L${x2} ${ty} L${x2} ${ty+4}" fill="none" stroke="#C4B5FD" stroke-width="1.4"/>`);
    parts.push(`<text x="${mid}" y="${ty+4}" text-anchor="middle" font-family="Georgia,serif" font-size="12" font-weight="700" fill="#C4B5FD">3</text>`);
   });
@@ -671,10 +684,7 @@ function renderScore(){
   x+=16;
  });
  const W=Math.max(x,300);
- let svg=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="min-width:100%" role="img" aria-label="Нотная запись задания">`;
- svg+=parts.join('').replace(/WIDTH/g,String(W-14));
- svg+='</svg>';
- wrap.innerHTML=svg;
+ $('#scoreWrap').innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="min-width:100%" role="img" aria-label="Нотная запись задания">`+parts.join('').replace(/WIDTH/g,String(W-14))+'</svg>';
  G.marks=marks;
  const lg=[];
  if(S.level===2){
@@ -690,8 +700,7 @@ function playhead(tick){
  for(const k of G.marks){if(k.tick<=tick)m=k;else break;}
  ph.setAttribute('x',String(m.x));ph.setAttribute('width',String(m.w));ph.setAttribute('opacity','1');
  const wrap=$('#scoreWrap');
- const target=m.x-wrap.clientWidth/2;
- if(wrap.scrollWidth>wrap.clientWidth)wrap.scrollLeft=Math.max(0,target);
+ if(wrap.scrollWidth>wrap.clientWidth)wrap.scrollLeft=Math.max(0,m.x-wrap.clientWidth/2);
 }
 
 /* ================= ПРОИГРЫВАНИЕ ================= */
@@ -703,15 +712,13 @@ function stop(){
  G.phase='idle';playhead(null);
 }
 function buildTimeline(){
- const list=[];
- const barTicks=S.meter;
+ const list=[],barTicks=S.meter;
  if(S.count){
   const n=S.meter/TPQ;
   for(let i=0;i<n;i++)list.push({tick:-(n-i)*TPQ,sounds:[{s:'count',v:i===0?1:.75,acc:i===0}],count:i+1});
  }
  G.bars.forEach((bar,bi)=>{
-  const base=bi*barTicks;
-  const map=new Map();
+  const base=bi*barTicks,map=new Map();
   bar.events.forEach(e=>{
    if(e.rest||!e.inst)return;
    const t=base+e.tick;
@@ -731,7 +738,7 @@ function buildTimeline(){
  const groups=[];
  list.forEach(it=>{
   const last=groups[groups.length-1];
-  if(last&&last.tick===it.tick)last.sounds.push(...it.sounds);
+  if(last&&last.tick===it.tick){last.sounds.push(...it.sounds);if(it.count)last.count=it.count;}
   else groups.push({tick:it.tick,sounds:it.sounds.slice(),count:it.count});
  });
  return groups;
@@ -747,8 +754,7 @@ function play(){
    syncDock();return;
   }
   G.phase='playing';syncDock();
-  const groups=buildTimeline();
-  const spt=(60/S.bpm)/TPQ;
+  const groups=buildTimeline(),spt=(60/S.bpm)/TPQ;
   const lat=(AC.outputLatency||AC.baseLatency||0.02);
   const vDelay=Math.max(40,lat*1000+22);
   let i=0;
@@ -756,22 +762,19 @@ function play(){
    if(tk!==token)return;
    if(i>=groups.length){
     playhead(null);
-    if(S.show==='after'&&!G.revealed){G.revealed=true;renderScore();}
+    if(S.show==='after'&&!G.revealed){G.revealed=true;renderScore();renderSettings();}
     if(S.loop){
      G.phase='loop';syncDock();
      loopTimer=setTimeout(()=>{if(tk===token)play();},Math.max(300,spt*TPQ*1000));
     }else{
      G.phase='done';
      setStatus('<span class="good">✓ Такт прозвучал.</span> Ученица повторяет — ты проверяешь на слух. Можно повторить или дать новый ритм.');
-     syncDock();renderStatusExtras();
+     renderStatusExtras();syncDock();
     }
     return;
    }
    const g=groups[i],t=AC.currentTime+.03;
-   g.sounds.forEach(s=>{
-    if(s.s==='count')SND.count(t,s.v,s.acc);
-    else hit(s.s,t,s.v);
-   });
+   g.sounds.forEach(s=>{if(s.s==='count')SND.count(t,s.v,s.acc);else hit(s.s,t,s.v);});
    timers.push(setTimeout(()=>{
     if(tk!==token)return;
     if(g.count){setDock('Счёт: '+g.count);playhead(null);}
@@ -787,13 +790,12 @@ function play(){
 }
 
 /* ================= РЕНДЕР ================= */
+const plural=(n,f)=>{const a=Math.abs(n)%100,d=a%10;if(a>10&&a<20)return f[2];if(d>1&&d<5)return f[1];if(d===1)return f[0];return f[2];};
 function setStatus(h){$('#status').innerHTML=h;}
 function setDock(h){$('#ds').innerHTML=h;}
-function meterLabel(){return (S.meter/TPQ)+'/4';}
 function typeNames(){
- const names=S.types.map(id=>T(id).name.toLowerCase());
- if(names.length<=3)return names.join(', ');
- return names.slice(0,2).join(', ')+' +'+(names.length-2);
+ const n=S.types.map(id=>T(id).name.toLowerCase());
+ return n.length<=3?n.join(', '):n.slice(0,2).join(', ')+' +'+(n.length-2);
 }
 function renderStatusExtras(){
  if(G.added)setStatus($('#status').innerHTML+' <span class="warn">Добавлена четверть: выбранными длительностями такт не заполняется ровно.</span>');
@@ -806,33 +808,33 @@ function renderHead(){
  else if(L2)sub='В каждый момент звучит один инструмент. Оркестровка: '+S.insts.map(id=>I(id).name.toLowerCase()).join(', ')+'.';
  else sub='Длительности: '+typeNames()+(S.rests?' · с паузами':' · без пауз')+'.';
  $('#sub').textContent=sub;
- $('#cMeter').textContent=meterLabel();
+ $('#cMeter').textContent=(S.meter/TPQ)+'/4';
  $('#cBpm').textContent='♩ = '+S.bpm;
  $('#cBars').textContent=S.bars+' '+plural(S.bars,['такт','такта','тактов']);
+ $('#cFirst').style.display=S.firstNote?'':'none';
+ $('#cFirst').textContent='старт с удара';
 }
-const plural=(n,f)=>{const a=Math.abs(n)%100,d=a%10;if(a>10&&a<20)return f[2];if(d>1&&d<5)return f[1];if(d===1)return f[0];return f[2];};
 function renderIdle(){
  if(G.phase!=='idle')return;
  const L2=S.level===2;
  setStatus('Нажми <b>«Играть»</b>. '+(L2?'Слушай, какой инструмент на каком месте.':'Слушай длительности и паузы, потом повторяй.')+' Ноты '+(S.show==='always'?'видны сразу':S.show==='after'?'откроются после проигрывания':'скрыты — открывай кнопкой')+'.');
+ renderStatusExtras();
 }
 function noteIcon(t){
  const c='#EDE7FA';
  if(t.id==='whole')return `<svg viewBox="0 0 26 30"><ellipse cx="13" cy="20" rx="8" ry="4.6" fill="none" stroke="${c}" stroke-width="2"/></svg>`;
  const hollow=t.ticks>=24;
- let s=`<svg viewBox="0 0 26 30">`;
+ let s='<svg viewBox="0 0 26 30">';
  s+=hollow?`<ellipse cx="10" cy="23" rx="5.6" ry="4" fill="none" stroke="${c}" stroke-width="2" transform="rotate(-18 10 23)"/>`:`<ellipse cx="10" cy="23" rx="5.6" ry="4" fill="${c}" transform="rotate(-18 10 23)"/>`;
  s+=`<line x1="15.3" y1="22" x2="15.3" y2="4" stroke="${c}" stroke-width="1.7"/>`;
  if(t.group){
   s+=`<line x1="15.3" y1="4" x2="24" y2="4" stroke="${c}" stroke-width="3"/>`;
   s+=`<text x="20" y="14" text-anchor="middle" font-size="9" font-weight="700" fill="#C4B5FD">3</text>`;
  }else{
-  const fc=flagCount(t.ticks);
-  for(let i=0;i<fc;i++)s+=`<path d="M15.3 ${4+i*5} C20 ${8+i*5} 22 ${12+i*5} 19.5 ${17+i*5} C21 ${11+i*5} 18 ${7+i*5} 15.3 ${7+i*5} Z" fill="${c}"/>`;
+  for(let i=0;i<flagCount(t.ticks);i++)s+=`<path d="M15.3 ${4+i*5} C20 ${8+i*5} 22 ${12+i*5} 19.5 ${17+i*5} C21 ${11+i*5} 18 ${7+i*5} 15.3 ${7+i*5} Z" fill="${c}"/>`;
  }
  if(t.dot)s+=`<circle cx="19" cy="21" r="1.9" fill="${c}"/>`;
- s+='</svg>';
- return s;
+ return s+'</svg>';
 }
 function renderTypes(){
  $('#noteGrid').innerHTML=TYPES.map(t=>{
@@ -870,10 +872,11 @@ function renderSettings(){
  $('#barNum').textContent=S.bars;
  $('#barMinus').disabled=S.bars<=1;$('#barPlus').disabled=S.bars>=4;
  $('#bpm').value=S.bpm;$('#vBpm').textContent=S.bpm+' BPM';
- [['swCount','count'],['swMetro','metro'],['swLoop','loop']].forEach(([id,k])=>{
+ [['swCount','count'],['swMetro','metro'],['swLoop','loop'],['swFirst','firstNote']].forEach(([id,k])=>{
   $('#'+id).classList.toggle('on',S[k]);$('#'+id).setAttribute('aria-checked',String(S[k]));
  });
  $('#btnLoop').classList.toggle('on',S.loop);
+ $('#btnFirst').classList.toggle('on',S.firstNote);
  $('#snd').classList.toggle('off',S.muted);
  $('#snd').innerHTML=S.muted?'🔇 <span>Тихо</span>':'🔊 <span>Звук</span>';
  $('#btnReveal').textContent=G.revealed?'🙈 Скрыть':'👁 Ноты';
@@ -892,34 +895,38 @@ function renderAll(){
 /* ================= СОБЫТИЯ ================= */
 $('#btnPlay').addEventListener('click',()=>{if(G.phase==='playing'||G.phase==='loop'){stop();renderAll();}else play();});
 $('#btnReplay').addEventListener('click',play);
-$('#btnNew').addEventListener('click',()=>{newTask();});
+$('#btnNew').addEventListener('click',newTask);
 $('#btnReveal').addEventListener('click',()=>{G.revealed=!G.revealed;renderScore();renderSettings();});
 $('#btnLoop').addEventListener('click',()=>{S.loop=!S.loop;save();renderSettings();if(!S.loop&&G.phase==='loop'){stop();renderAll();}});
+$('#btnFirst').addEventListener('click',()=>{S.firstNote=!S.firstNote;save();newTask();});
+$('#swFirst').addEventListener('click',()=>{S.firstNote=!S.firstNote;save();newTask();});
 $$('#segLevel button').forEach(b=>b.addEventListener('click',()=>{const v=+b.dataset.l;if(v===S.level)return;S.level=v;save();newTask();}));
 $$('#segOrch button').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.o;if(v===S.orch)return;S.orch=v;save();newTask();}));
 $$('#segShow button').forEach(b=>b.addEventListener('click',()=>{
- S.show=b.dataset.s;save();
- G.revealed=S.show==='always';
+ S.show=b.dataset.s;save();G.revealed=S.show==='always';
  renderScore();renderSettings();renderIdle();
 }));
 $('#noteGrid').addEventListener('click',e=>{
  const b=e.target.closest('.nt');if(!b)return;
  const id=b.dataset.t,i=S.types.indexOf(id);
- if(i>=0){if(S.types.length===1)return;S.types.splice(i,1);}
- else S.types.push(id);
+ if(i>=0){if(S.types.length===1)return;S.types.splice(i,1);}else S.types.push(id);
  save();newTask();
 });
 $('#instGrid').addEventListener('click',e=>{
  const b=e.target.closest('.it');if(!b)return;
  const id=b.dataset.i,i=S.insts.indexOf(id);
- if(i>=0){if(S.insts.length===1)return;S.insts.splice(i,1);}
- else S.insts.push(id);
+ if(i>=0){if(S.insts.length===1)return;S.insts.splice(i,1);}else S.insts.push(id);
  save();newTask();
+});
+$('#testRow').addEventListener('click',async e=>{
+ const b=e.target.closest('.tb');if(!b)return;
+ const ctx=await unlock();if(!ctx)return;
+ hit(b.dataset.test,ctx.currentTime+.03,1);
 });
 $('#selGroove').addEventListener('change',e=>{S.groove=e.target.value;save();newTask();});
 $('#swRests').addEventListener('click',()=>{S.rests=!S.rests;save();newTask();});
 $('#restD').addEventListener('input',e=>{S.restD=+e.target.value;$('#vRest').textContent=S.restD+'%';save();});
-$('#restD').addEventListener('change',()=>newTask());
+$('#restD').addEventListener('change',newTask);
 $('#selMeter').addEventListener('change',e=>{S.meter=+e.target.value;save();newTask();});
 $('#barMinus').addEventListener('click',()=>{if(S.bars>1){S.bars--;save();newTask();}});
 $('#barPlus').addEventListener('click',()=>{if(S.bars<4){S.bars++;save();newTask();}});
@@ -941,6 +948,7 @@ document.addEventListener('keydown',e=>{
  else if(e.code==='KeyN'){e.preventDefault();newTask();}
  else if(e.code==='KeyR'){e.preventDefault();play();}
  else if(e.code==='KeyV'){e.preventDefault();G.revealed=!G.revealed;renderScore();renderSettings();}
+ else if(e.code==='KeyF'){e.preventDefault();S.firstNote=!S.firstNote;save();newTask();}
  else if(e.code==='Escape'){stop();renderAll();}
 });
 document.addEventListener('visibilitychange',()=>{
